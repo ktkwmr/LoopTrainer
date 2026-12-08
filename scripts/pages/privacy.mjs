@@ -39,7 +39,7 @@ export default {
 <ul>
   <li><b>Settings for each song:</b> the file name and size of each audio file you open (to recognize it next time), the loop points, saved loops and their names, speed, key, count-in tempo, and the last playback position, so you can continue next time. The audio itself is not saved.</li>
   <li><b>Practice preferences:</b> the volume, the speed-up, count-in, and snapping settings, and whether the install hint has been shown or closed.</li>
-  <li><b>App files:</b> the pages and files of this site you have opened, and the SoundTouchJS library, so the app works offline.</li>
+  <li><b>App files:</b> the pages and files of this site you have opened, and the SoundTouchJS library, so the app opens quickly.</li>
 </ul>
 <p>To delete this data, clear this site's data (site data, cookies, and storage for ktkwmr.com) in your browser settings.</p>
 
@@ -117,7 +117,7 @@ export default {
 <ul>
   <li><b>曲ごとの設定：</b>次に開いたときに続きから使えるよう、開いた音源ファイルのファイル名とサイズ（同じ曲と分かるようにするため）、ループの範囲、保存したループとその名前、速度、キー、カウントインのテンポ、最後の再生位置を保存します。音源そのものは保存しません。</li>
   <li><b>練習の設定：</b>音量、1周ごとに速くする設定、カウントインと吸着の設定、インストールの案内を表示したか・閉じたかを保存します。</li>
-  <li><b>アプリのファイル：</b>オフラインでも使えるよう、開いた本サイトのページやファイルと SoundTouchJS ライブラリを保存します。</li>
+  <li><b>アプリのファイル：</b>すぐに開けるよう、開いた本サイトのページやファイルと SoundTouchJS ライブラリを保存します。</li>
 </ul>
 <p>消したいときは、ブラウザの設定でこのサイト（ktkwmr.com）のデータ（サイトデータ・Cookie・ストレージ）を削除してください。</p>
 

@@ -31,8 +31,8 @@ A practice player for learning songs by ear. Open an audio file you have, change
 - **Keyboard**: Space play / pause, ↑↓ speed, ←→ move A (Shift: B), A / B set here, L loop, Enter back to A, − / + key, Z zoom, O open
 - Large buttons, screen kept on while playing
   大きめのボタン、再生中は画面を消さない
-- **Installable PWA** that also works offline after the first file has been opened. After a file has been opened, an Install button (Chrome / Edge) or a one-time “Add to Home Screen” hint (iPhone / iPad) is shown
-  ホーム画面に追加でき、一度ファイルを開けばオフラインでも動作。ファイルを開いたあとに「インストール」ボタン（Chrome・Edge）か「ホーム画面に追加」の案内（iPhone・iPad、1 回だけ）を表示
+- **Installable PWA**. After a file has been opened, an Install button (Chrome / Edge) or a one-time “Add to Home Screen” hint (iPhone / iPad) is shown
+  ホーム画面に追加できる。ファイルを開いたあとに「インストール」ボタン（Chrome・Edge）か「ホーム画面に追加」の案内（iPhone・iPad、1 回だけ）を表示
 - **Guides**: how to use, learning by ear, speeding up step by step, changing the key, and FAQ (English and Japanese), linked from ⚙ → Guides & articles
   使い方ガイド・耳コピのやり方・少しずつ速くする練習法・キー変更の使い方・よくある質問（英日）。⚙ →「ガイド・記事」から
 - **English / Japanese UI**, chosen automatically from your browser language. `/looptrainer/ja/` is always Japanese, and `?lang=en` / `?lang=ja` overrides both
@@ -42,26 +42,26 @@ Not supported: music from streaming services (Apple Music / Spotify DRM, YouTube
 
 ## How the audio works / 音声処理の仕組み
 
-- [SoundTouchJS](https://github.com/cutterbl/SoundTouchJS) (LGPL-2.1) does the time stretching and pitch shifting. It is loaded **unmodified, as a separate file**, from `https://cdn.jsdelivr.net/npm/soundtouchjs@0.3.0/dist/soundtouch.js` the first time a file is opened, and `sw.js` keeps a copy for offline use.
+- [SoundTouchJS](https://github.com/cutterbl/SoundTouchJS) (LGPL-2.1) does the time stretching and pitch shifting. It is loaded **unmodified, as a separate file**, from `https://cdn.jsdelivr.net/npm/soundtouchjs@0.3.0/dist/soundtouch.js` the first time a file is opened, and `sw.js` keeps a copy in the cache.
 - The player reads the decoded `AudioBuffer` itself and feeds it to SoundTouch from a `ScriptProcessorNode` (works on iOS Safari). Loops are joined in the source, so there is no gap at the loop point, and a count-in is inserted there as silence while the clicks are scheduled on the audio clock.
 - Everything that depends on the library is inside `createStretcher()` in `index.html` (`setSpeed`, `setSemitones`, `put`, `receive`, `pendingInput`). To try another engine (for example Rubber Band in WebAssembly), replace that function. Note that Rubber Band is GPL: the whole app would then have to be published under a GPL-compatible license, with a link to the source of the WebAssembly build.
 - Beat detection (`detectBeats()`): spectral flux of an 11 kHz mono copy → tempo by autocorrelation weighted toward 120 BPM → beats by dynamic programming (Ellis 2007) → each beat moved to the nearest onset peak. With test signals the beats land within ±3 ms; songs whose onsets do not repeat clearly get no beats (“No beat found”). It runs on the main thread in small chunks, so playback is not interrupted.
 - iOS only starts audio from a tap: the AudioContext is resumed by the first Play. `navigator.audioSession.type = "playback"` lets it play with the silent switch on (Safari 17+).
 
-- 速度とキーの変更は [SoundTouchJS](https://github.com/cutterbl/SoundTouchJS)（LGPL-2.1）で行います。最初にファイルを開いたときに jsDelivr から**改変せずに別ファイルとして**読み込み、`sw.js` がオフライン用に保存します。
+- 速度とキーの変更は [SoundTouchJS](https://github.com/cutterbl/SoundTouchJS)（LGPL-2.1）で行います。最初にファイルを開いたときに jsDelivr から**改変せずに別ファイルとして**読み込み、`sw.js` がキャッシュに保存します。
 - プレイヤーはデコードした `AudioBuffer` を自分で読み出し、`ScriptProcessorNode`（iOS Safari でも動く）から SoundTouch に渡します。ループは読み出し側でつなぐので継ぎ目に隙間がなく、カウントインはそこに無音として挟み、クリックは音声の時計で予約して鳴らします。
 - ライブラリに依存する部分は `index.html` の `createStretcher()` にまとめています。Rubber Band（WebAssembly、GPL）などに差し替えるときはこの関数を置き換えます。その場合はアプリ全体を GPL 互換のライセンスで公開し、WebAssembly の元のソースへのリンクを載せる必要があります。
 
 ## Privacy / プライバシー
 
 - Audio files are decoded and played only in your browser and are never uploaded. The app has no accounts or ads.
-- For each song you open, the file name and size, loops, speed, key, count-in BPM, and the last position are saved in your browser's storage (`looptrainer-state` in `localStorage`); the audio itself is not saved. For offline use, the app and the SoundTouchJS library are saved there too. Clear this site's data to remove them. If storage is not available (for example in private browsing), the app works without saving.
+- For each song you open, the file name and size, loops, speed, key, count-in BPM, and the last position are saved in your browser's storage (`looptrainer-state` in `localStorage`); the audio itself is not saved. The app and the SoundTouchJS library are saved there too. Clear this site's data to remove them. If storage is not available (for example in private browsing), the app works without saving.
 - When the first file is opened, SoundTouchJS is loaded from jsDelivr, which receives your IP address and browser information like any web request.
 - The site is hosted on Cloudflare, which keeps standard access logs (IP address, time, requested page) for operation and security. Page views are counted with Cloudflare Web Analytics, which uses no cookies.
 - Only if you choose “Accept all” in the cookie banner, Google Analytics (through Cloudflare Zaraz, sent from Cloudflare's servers with a shortened IP address) records how the app is used: pages viewed and for how long, buttons tapped and settings changed, the kind of audio file opened, and the speed, key, and playing time. File names and the audio itself are never sent. Change your choice from “Cookie settings” at the bottom of the page. See [docs/analytics.md](docs/analytics.md).
 
 - 音源ファイルはブラウザの中だけで読み込み・再生し、アップロードしません。アカウント登録・広告はありません。
-- 開いた曲ごとに、ファイル名とサイズ・ループ・速度・キー・カウントインの BPM・最後の再生位置をブラウザ内（`localStorage` の `looptrainer-state`）に保存します。音源そのものは保存しません。オフラインで使うため、アプリ本体と SoundTouchJS も保存します。サイトデータを削除すると消えます。保存できない環境（プライベートモードなど）でも、保存なしで動きます。
+- 開いた曲ごとに、ファイル名とサイズ・ループ・速度・キー・カウントインの BPM・最後の再生位置をブラウザ内（`localStorage` の `looptrainer-state`）に保存します。音源そのものは保存しません。アプリ本体と SoundTouchJS も保存します。サイトデータを削除すると消えます。保存できない環境（プライベートモードなど）でも、保存なしで動きます。
 - 最初にファイルを開いたとき、jsDelivr から SoundTouchJS を読み込みます。通常の Web の通信と同じく、IP アドレスやブラウザの情報が jsDelivr に送られます。
 - サイトは Cloudflare で配信しており、運用・セキュリティのために標準的なアクセスログが記録されます。閲覧数は Cookie を使わない Cloudflare Web Analytics で集計しています。
 - Cookie のバナーで「すべて同意」を選んだ場合に限り、Google アナリティクス（Cloudflare Zaraz 経由。Cloudflare のサーバーから IP アドレスの末尾を削って送信）でアプリの使われ方（見たページと時間、押したボタンと変えた設定、開いた音源の種類、速さ・キー・再生した時間）を記録します。ファイル名と音源そのものは送りません。選択はページ下の「Cookie の設定」から変えられます。
