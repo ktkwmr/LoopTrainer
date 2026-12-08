@@ -37,7 +37,7 @@ export default {
   <li><a href="#settings">Practice settings</a></li>
   <li><a href="#phone">On a phone</a></li>
   <li><a href="#keys">Keyboard shortcuts</a></li>
-  <li><a href="#saving">Saving, installing, and offline use</a></li>
+  <li><a href="#saving">Saving and installing</a></li>
 </ol></nav>
 
 <h2 id="quick">Start in three steps</h2>
@@ -135,11 +135,10 @@ export default {
   </table>
 </div>
 
-<h2 id="saving">Saving, installing, and offline use</h2>
+<h2 id="saving">Saving and installing</h2>
 <ul>
   <li>For each song, the loops, speed, key, and count-in tempo are saved in your browser, keyed by the file name and size. The audio itself is not saved: open the file again to continue.</li>
   <li>You can install the app: in Chrome or Edge, use the “Install” button that appears after you have opened a file (or the browser menu); on iPhone and iPad, tap Share and then “Add to Home Screen”.</li>
-  <li>After you have opened a file once, the app also works offline.</li>
   <li>Nothing about your audio is sent anywhere. See the <a href="../privacy/">privacy policy</a>.</li>
 </ul>
 `,
@@ -161,7 +160,7 @@ export default {
   <li><a href="#settings">練習の設定</a></li>
   <li><a href="#phone">スマホで使う</a></li>
   <li><a href="#keys">キーボード操作</a></li>
-  <li><a href="#saving">保存・インストール・オフライン</a></li>
+  <li><a href="#saving">保存とインストール</a></li>
 </ol></nav>
 
 <h2 id="quick">3 ステップで始める</h2>
@@ -259,11 +258,10 @@ export default {
   </table>
 </div>
 
-<h2 id="saving">保存・インストール・オフライン</h2>
+<h2 id="saving">保存とインストール</h2>
 <ul>
   <li>曲ごとのループ・速度・キー・カウントインのテンポは、ファイル名とサイズで曲を見分けてブラウザに保存されます。音源そのものは保存しないので、続きを練習するときは同じファイルを開いてください。</li>
   <li>アプリとしてインストールできます。Chrome・Edge では、ファイルを開いたあとに出る「インストール」ボタン（またはブラウザのメニュー）から。iPhone・iPad では「共有 → ホーム画面に追加」です。</li>
-  <li>一度ファイルを開けば、オフラインでも使えます。</li>
   <li>音源に関する情報はどこにも送られません。<a href="../privacy/">プライバシーポリシー</a>をご覧ください。</li>
 </ul>
 `,

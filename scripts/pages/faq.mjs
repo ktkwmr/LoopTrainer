@@ -37,10 +37,6 @@ const EN = [
     a: "Yes, in your browser, for each song (recognised by the file name and size). Open the same file again and the loops, speed, and key come back. The audio itself is not saved. If you clear the site data, or use a private window, they are lost.",
   },
   {
-    q: "Can I use it offline?",
-    a: "Yes, after you have opened one file while online (the audio library is saved then). You can also install it: “Install” in Chrome or Edge, or Share → Add to Home Screen on iPhone and iPad.",
-  },
-  {
     q: "There is no sound on my iPhone.",
     a: "Tap Play once (phones only allow sound after a tap), and check the volume. On iOS 17 or later the app plays even when the silent switch is on; on older versions, turn the silent switch off.",
   },
@@ -85,10 +81,6 @@ const JA = [
     a: "はい。曲ごと（ファイル名とサイズで見分けます）にブラウザ内に保存されます。同じファイルを開けば、ループ・速度・キーが元に戻ります。音源そのものは保存しません。サイトデータを削除したときやプライベートモードでは消えます。",
   },
   {
-    q: "オフラインで使えますか？",
-    a: "はい。オンラインのときに一度ファイルを開けば使えます（そのときに音声処理のライブラリを保存します）。インストールもできます（Chrome・Edge は「インストール」、iPhone・iPad は「共有 → ホーム画面に追加」）。",
-  },
-  {
     q: "iPhone で音が出ません。",
     a: "「再生」を一度タップしてください（スマホはタップしてからでないと音を出せません）。音量も確認してください。iOS 17 以降は消音モードでも音が出ます。それより前の iOS では消音モードを解除してください。",
   },
@@ -108,7 +100,7 @@ export default {
     heading: "Frequently asked questions",
     nav: "FAQ",
     description:
-      "Answers to common questions about Loop Trainer: privacy, supported files, streaming services, slowing down without changing the pitch, beat and bar snapping, saved loops, offline use, and iPhone sound.",
+      "Answers to common questions about Loop Trainer: privacy, supported files, streaming services, slowing down without changing the pitch, beat and bar snapping, saved loops, and iPhone sound.",
     faq: EN,
     body: () => `<p class="lead">Short answers to common questions. For step-by-step instructions, see the <a href="../guide/">guide</a>.</p>\n${list(EN)}`,
   },
@@ -117,7 +109,7 @@ export default {
     heading: "よくある質問",
     nav: "よくある質問",
     description:
-      "Loop Trainer についてのよくある質問。プライバシー、開けるファイル、配信サービスの曲、音程を変えないスロー再生、拍と小節への吸着、ループの保存、オフライン、iPhone の音について。",
+      "Loop Trainer についてのよくある質問。プライバシー、開けるファイル、配信サービスの曲、音程を変えないスロー再生、拍と小節への吸着、ループの保存、iPhone の音について。",
     faq: JA,
     body: () => `<p class="lead">よくある質問への短い回答です。詳しい手順は<a href="../guide/">使い方ガイド</a>をご覧ください。</p>\n${list(JA)}`,
   },
