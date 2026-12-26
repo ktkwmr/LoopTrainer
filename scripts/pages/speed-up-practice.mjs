@@ -40,6 +40,7 @@ function rampTable(lang) {
 
 export default {
   slug: "speed-up-practice",
+  modified: "2026-10-25",
   en: {
     title: "Speed Up Your Practice Step by Step: From 70% to Full Tempo",
     heading: "Speeding up step by step: from slow to full tempo",

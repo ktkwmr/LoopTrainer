@@ -30,8 +30,10 @@
 - ピッチ処理を差し替えるときは `createStretcher()` だけを置き換える。Rubber Band（GPL）にする場合はアプリ全体を GPL 互換で公開し、WASM の元ソースへのリンクを載せる（LICENSE・README・about・THIRD_PARTY_LICENSES も直す）。
 - 保存は `localStorage` の `looptrainer-state`（`prefs` と、`ファイル名|サイズ` をキーにした `songs`）。読み込んだ値は `sanitizePrefs()` / `sanitizeSong()` で検証してから使う。保存形式を変えるときは古い形式も読めるようにする。保存できなくても再生は動くこと。
 - 利用状況の計測（Cloudflare Zaraz → GA4、同意バナーで同意した人だけ。ベースライン §17）: `usage-events.js`（ベースラインの雛形のコピー。タップ `lt_tap`・設定の変更 `lt_change`・滞在時間 `lt_engaged`）と、主な機能の `track()`（`index.html` の `openFile()`・`analyze()`・`play()`・`pause()`・`finish()`・`saveSection()`。区間のボタンには `data-track`（`section:go`・`section:delete`））。ファイル名・区間の名前（`.sec-name`）・音源は送らない。イベントを足したら `docs/analytics.md` の表と GA4 のカスタム定義、送る内容を変えたらプライバシーの説明も直す。
-- 外部ホストを足したら `public/_headers` の CSP と、プライバシーの説明（`scripts/pages/privacy.mjs`、アプリ内の `privacy.body`、README）を同じ PR で直す。
+- 外部ホストを足したら `public/_headers` の CSP と、プライバシーの説明（アプリ内の `privacy.body`、README）を同じ PR で直し、`ktkwmr/ktkwmr.com` の `scripts/pages/app-notes.mjs`（ポリシーの元データ）を直す PR も出す。
 - トップページ（https://ktkwmr.com/）のアプリ一覧に、このアプリの名前・説明・特徴を載せる（`ktkwmr/ktkwmr.com` の `scripts/pages/home.mjs` の `APPS`。アイコンは `ICON`。`public/robots.txt` の `Sitemap:` 行も）。ガイド記事を追加・改名・削除したとき、アプリ名・説明・アイコンを変えたときは、`ktkwmr/ktkwmr.com` に `home.mjs` を直す PR を別に出す（ベースライン §2-16）。
 - 記事を追加・変更したら、PR のプレビューで人間が内容を確認してからマージする（ベースライン §10-7）。確認してほしい点を `docs/article-review.md` に書き、PR 本文にも載せる。
 - 作業はブランチ → PR → Cloudflare のプレビュービルド確認 → squash マージ。
 - 本番サイト・Cloudflare 管理画面・外部 CDN にはこの環境から届かないことが多い。確かめられなかったことは「未確認」と書き、ユーザーに確認手順を伝える。Playwright で確かめるときは、CDN を npm の tarball の `dist/soundtouch.js` で返し、Service Worker を止める（SW からのリクエストは `page.route` で横取りできない。`context.route` なら届く）。
+- 運営者情報とプライバシーポリシーは全アプリ共通の 1 ページ（`ktkwmr/ktkwmr.com` の `/about/`・`/privacy/`。2026-12-26 に統合）。このアプリの分は `/privacy/#looptrainer` に出る。`/looptrainer/about/`・`/looptrainer/privacy/` は `public/_redirects` で転送する。
+- 記事の内容を変えたら、そのページの `modified`（`scripts/pages/<slug>.mjs`）も直す。見出しの下の更新日、JSON-LD、sitemap の `lastmod` に出る。
