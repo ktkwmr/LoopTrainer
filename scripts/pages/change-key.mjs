@@ -47,6 +47,7 @@ ${CASES[lang].map(([s, k]) => `      <tr><td>${s}</td><td data-label="${lang ===
 
 export default {
   slug: "change-key",
+  modified: "2026-10-25",
   en: {
     title: "Change the Key of a Song Without Changing the Tempo: Tuning, Capo, and Vocal Range",
     heading: "Changing the key: tuned-down recordings, capo, and vocal range",

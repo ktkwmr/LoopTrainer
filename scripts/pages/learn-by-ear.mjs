@@ -7,6 +7,7 @@ const nps = (bpm) => ((bpm / 60) * 4).toFixed(1); // 16th notes per second
 
 export default {
   slug: "learn-by-ear",
+  modified: "2026-10-25",
   en: {
     title: "How to Learn a Song by Ear: Loop Short Phrases and Slow Them Down",
     heading: "How to learn a song by ear with loops and slow playback",

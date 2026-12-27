@@ -6,7 +6,7 @@ const EN = [
   { q: "Is Loop Trainer free?", a: "Yes. It is free to use, with no sign-up or account." },
   {
     q: "Is my audio uploaded?",
-    a: 'No. The file is read and played only in your browser. Nothing about your audio is sent anywhere. See the <a href="../privacy/">privacy policy</a>.',
+    a: 'No. The file is read and played only in your browser. Nothing about your audio is sent anywhere. See the <a href="/privacy/#looptrainer">privacy policy</a>.',
   },
   {
     q: "Which files can I open?",
@@ -50,7 +50,7 @@ const JA = [
   { q: "無料ですか？", a: "はい。無料で、登録やアカウントも不要です。" },
   {
     q: "音源はアップロードされますか？",
-    a: 'いいえ。ファイルはブラウザの中だけで読み込み・再生します。音源に関する情報はどこにも送られません。<a href="../privacy/">プライバシーポリシー</a>をご覧ください。',
+    a: 'いいえ。ファイルはブラウザの中だけで読み込み・再生します。音源に関する情報はどこにも送られません。<a href="/ja/privacy/#looptrainer">プライバシーポリシー</a>をご覧ください。',
   },
   {
     q: "どんなファイルを開けますか？",
@@ -94,6 +94,7 @@ const list = (items) => `<dl class="faq">\n${items.map((x) => `  <dt>${x.q}</dt>
 
 export default {
   slug: "faq",
+  modified: "2026-12-08",
   faq: true,
   en: {
     title: "Loop Trainer FAQ",

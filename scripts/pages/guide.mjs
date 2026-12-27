@@ -20,6 +20,7 @@ const img = (lang, name, alt, { half } = {}) => {
 
 export default {
   slug: "guide",
+  modified: "2026-12-08",
   en: {
     title: "How to Use Loop Trainer: Loop, Slow Down, and Change the Key",
     heading: "How to use Loop Trainer",
@@ -139,7 +140,7 @@ export default {
 <ul>
   <li>For each song, the loops, speed, key, and count-in tempo are saved in your browser, keyed by the file name and size. The audio itself is not saved: open the file again to continue.</li>
   <li>You can install the app: in Chrome or Edge, use the “Install” button that appears after you have opened a file (or the browser menu); on iPhone and iPad, tap Share and then “Add to Home Screen”.</li>
-  <li>Nothing about your audio is sent anywhere. See the <a href="../privacy/">privacy policy</a>.</li>
+  <li>Nothing about your audio is sent anywhere. See the <a href="/privacy/#looptrainer">privacy policy</a>.</li>
 </ul>
 `,
   },
@@ -262,7 +263,7 @@ export default {
 <ul>
   <li>曲ごとのループ・速度・キー・カウントインのテンポは、ファイル名とサイズで曲を見分けてブラウザに保存されます。音源そのものは保存しないので、続きを練習するときは同じファイルを開いてください。</li>
   <li>アプリとしてインストールできます。Chrome・Edge では、ファイルを開いたあとに出る「インストール」ボタン（またはブラウザのメニュー）から。iPhone・iPad では「共有 → ホーム画面に追加」です。</li>
-  <li>音源に関する情報はどこにも送られません。<a href="../privacy/">プライバシーポリシー</a>をご覧ください。</li>
+  <li>音源に関する情報はどこにも送られません。<a href="/ja/privacy/#looptrainer">プライバシーポリシー</a>をご覧ください。</li>
 </ul>
 `,
   },
