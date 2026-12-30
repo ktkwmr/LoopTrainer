@@ -37,6 +37,11 @@ const server = createServer(async (req, res) => {
     res.writeHead(200, { "Content-Type": "text/javascript", ...HEADERS });
     return res.end("window.__events = []; window.zaraz = { track(n, p) { window.__events.push([n, p]); }, showConsentModal() {} };");
   }
+  // /more-apps.js (the third related link) belongs to the domain root (ktkwmr/ktkwmr.com), not to this app: an empty stand-in
+  if (path === "/more-apps.js") {
+    res.writeHead(200, { "Content-Type": "text/javascript", ...HEADERS });
+    return res.end("");
+  }
   if (path.endsWith("/")) path += "index.html";
   try {
     const body = await readFile(join(ROOT, path));
